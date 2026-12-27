@@ -2,6 +2,72 @@
 
 **PLASMAS** learns task-specific communication topologies for multi-agent systems. It combines supervised initialization with preference alignment to balance task performance and execution cost.
 
+## Archived trained checkpoints (December 2026)
+
+This snapshot includes the recoverable MATH SFT and DPO LoRA weights, both
+SFT training corpora, and the original MATH and MMLU-Pro DPO training/validation
+pairs. See `checkpoints/manifest.json` for hashes, selection evidence, and known
+gaps. MMLU-Pro checkpoint files could not be recovered from the unavailable
+original SSD; its data and evaluation reports are retained.
+
+**The archived adapters use Qwen3-4B, not the 1.7B model in the original
+from-scratch examples below.** Load the base, merge SFT, then load DPO on that
+merged model. Loading DPO directly on an unmodified base is incorrect.
+
+Install Git LFS before cloning; a GitHub source ZIP may contain LFS pointers
+instead of weights. In an existing clone, run:
+
+```bash
+git lfs install
+git lfs pull
+python restore_checkpoints.py --verify-only
+```
+
+After installing the Python environments described below, download the exact
+base revision and restore the archived models into a **new** work directory:
+
+```bash
+python download_models.py --model agents \
+  --revision 1cfa9a7208912126459214e8b04321603b3df60c
+python restore_checkpoints.py --work-dir runs/math-archived
+```
+
+Start the Qwen3-4B execution service using the Installation instructions. Then
+evaluate the archived DPO, without retraining or regenerating preference pairs:
+
+```bash
+CUDA_VISIBLE_DEVICES=0 python pipeline.py test --task-family math \
+  --work-dir runs/math-archived --topology-model "$PWD/models/Qwen3-4B" \
+  --source data/math/test_anchors_5_delta_levels.json
+```
+
+The restoration script verifies weight hashes and refuses to overwrite an
+existing run. To train a new DPO from the archived SFT and bundled pairs:
+
+```bash
+CUDA_VISIBLE_DEVICES=0 python train_dpo.py \
+  --model "$PWD/models/Qwen3-4B" --sft-adapter checkpoints/math/sft \
+  --train-pairs data/dpo_pairs/math/dpo_train.jsonl \
+  --validation-pairs data/dpo_pairs/math/dpo_validation.jsonl \
+  --output-dir runs/math-new-dpo --epochs 10 --lr 1e-6 --beta 0.1 \
+  --sft-weight 0.1 --graph-weight 0 --batch-size 1 \
+  --gradient-accumulation-steps 16 --seed 57
+```
+
+SFT is epoch 8, selected by minimum validation completion loss (0.075661).
+DPO is seed 57 / epoch 2 with chosen-response NLL, selected by highest
+validation accuracy among the ten recoverable selected adapters: 74.2% on
+100 validation questions with five correlated execution repeats. This is not
+a new test result or a claim about unavailable historical checkpoints.
+`provenance/math/` retains all ten selection reports and training configuration.
+The frozen preference pairs were generated using an earlier, subsequently lost
+SFT model; this SFT was retrained in November. Optimizer states are not included.
+Historical provenance files retain original paths as evidence; those paths are
+not needed by the restoration commands.
+
+See `ARCHIVE_VALIDATION.json` for checks performed on this snapshot. Base model
+weights require a separate download; full GPU inference has not been rerun here.
+
 ## Installation
 
 Clone this repository into `PLASMAS/`, or download and extract its ZIP there. Use Linux, Python 3.11, and CUDA-capable GPUs for training and serving.

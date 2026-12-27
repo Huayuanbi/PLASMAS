@@ -1,0 +1,473 @@
+{
+  "name": "baseline",
+  "split": "heldout",
+  "source_sha256": "c43b468d912f2f74a8baea9fa9708e449823e632ecf5aca06269847af720e7bb",
+  "roles_sha256": "e52dbea446ce04936c9c7ec3341be48a0676b58dfd25495f3ea3212c663dbe2d",
+  "sft_sha256": "a86d1823003f574a91d7e072b001b26696f75f8d49eaefd2cf918d2289b64577",
+  "checkpoint": "/ssd4/zhanyang/MAS_DAG/checkpoints/mmlu_pro_native_v1/dpo/baseline/epoch5",
+  "epoch": 5,
+  "adapter_sha256": "4dcbd7562f413bcf6089c26e25d5e6029bbf1b263cf696b188810e8c77f413c1",
+  "prompt_sha256": "fe515814cebea11540f6ae5ccbc9b7edb6db091b9f23dfff82de6a02a340c99b",
+  "topology_backend": "Transformers SDPA bf16 merged adapters greedy",
+  "topology_seed": 7,
+  "mas_seeds": [
+    42
+  ],
+  "mas_temperature": 0.7,
+  "max_new_tokens": 512,
+  "evaluator": "mmlu_pro",
+  "scope": "local non-math partition of official MMLU-Pro test; not official benchmark score",
+  "scored_sha256": "95706912503791afcfa2909b71f5a7ab4a8fb8845e1e01bdc08a497eba1d7bcf",
+  "fallbacks": 0,
+  "overall": {
+    "questions": 2141,
+    "correct": 1126,
+    "accuracy": 0.525922466137319,
+    "accuracy_wilson_95_ci": [
+      0.5047442092913506,
+      0.5470078675549406
+    ],
+    "missing_prediction_counted_wrong": 0,
+    "mean_nodes_including_finalizer": 1.4231667445119103,
+    "mean_edges": 0.42316674451191033,
+    "topology_tokens": {
+      "total_input": 2436108,
+      "total_output": 37470,
+      "mean_input": 1137.8365249883232,
+      "mean_output": 17.501167678654834,
+      "mean_total": 1155.337692666978
+    },
+    "mas_execution_tokens": {
+      "total_input": 1533491,
+      "total_output": 534381,
+      "mean_input": 716.2498832321345,
+      "mean_output": 249.59411489957964,
+      "mean_total": 965.8439981317141
+    },
+    "combined_tokens": {
+      "total": 4541450,
+      "mean_per_question": 2121.181690798692,
+      "tokens_per_correct_answer": 4033.259325044405
+    },
+    "unique_questions": 2141
+  },
+  "by_subject": {
+    "biology": {
+      "questions": 144,
+      "correct": 105,
+      "accuracy": 0.7291666666666666,
+      "accuracy_wilson_95_ci": [
+        0.6513318056389864,
+        0.7950923606704551
+      ],
+      "missing_prediction_counted_wrong": 0,
+      "mean_nodes_including_finalizer": 1.2083333333333333,
+      "mean_edges": 0.20833333333333334,
+      "topology_tokens": {
+        "total_input": 164251,
+        "total_output": 2118,
+        "mean_input": 1140.6319444444443,
+        "mean_output": 14.708333333333334,
+        "mean_total": 1155.3402777777778
+      },
+      "mas_execution_tokens": {
+        "total_input": 81647,
+        "total_output": 25988,
+        "mean_input": 566.9930555555555,
+        "mean_output": 180.47222222222223,
+        "mean_total": 747.4652777777778
+      },
+      "combined_tokens": {
+        "total": 274004,
+        "mean_per_question": 1902.8055555555557,
+        "tokens_per_correct_answer": 2609.5619047619048
+      },
+      "unique_questions": 144
+    },
+    "business": {
+      "questions": 158,
+      "correct": 104,
+      "accuracy": 0.6582278481012658,
+      "accuracy_wilson_95_ci": [
+        0.5813022533705542,
+        0.7276420700700515
+      ],
+      "missing_prediction_counted_wrong": 0,
+      "mean_nodes_including_finalizer": 1.7658227848101267,
+      "mean_edges": 0.7658227848101266,
+      "topology_tokens": {
+        "total_input": 174553,
+        "total_output": 3469,
+        "mean_input": 1104.76582278481,
+        "mean_output": 21.955696202531644,
+        "mean_total": 1126.7215189873418
+      },
+      "mas_execution_tokens": {
+        "total_input": 135136,
+        "total_output": 47335,
+        "mean_input": 855.2911392405064,
+        "mean_output": 299.5886075949367,
+        "mean_total": 1154.879746835443
+      },
+      "combined_tokens": {
+        "total": 360493,
+        "mean_per_question": 2281.6012658227846,
+        "tokens_per_correct_answer": 3466.278846153846
+      },
+      "unique_questions": 158
+    },
+    "chemistry": {
+      "questions": 227,
+      "correct": 139,
+      "accuracy": 0.6123348017621145,
+      "accuracy_wilson_95_ci": [
+        0.5475863604253532,
+        0.6733444908201078
+      ],
+      "missing_prediction_counted_wrong": 0,
+      "mean_nodes_including_finalizer": 1.933920704845815,
+      "mean_edges": 0.933920704845815,
+      "topology_tokens": {
+        "total_input": 263488,
+        "total_output": 5480,
+        "mean_input": 1160.740088105727,
+        "mean_output": 24.140969162995596,
+        "mean_total": 1184.8810572687225
+      },
+      "mas_execution_tokens": {
+        "total_input": 260197,
+        "total_output": 101430,
+        "mean_input": 1146.2422907488988,
+        "mean_output": 446.82819383259914,
+        "mean_total": 1593.0704845814978
+      },
+      "combined_tokens": {
+        "total": 630595,
+        "mean_per_question": 2777.95154185022,
+        "tokens_per_correct_answer": 4536.654676258992
+      },
+      "unique_questions": 227
+    },
+    "computer science": {
+      "questions": 82,
+      "correct": 45,
+      "accuracy": 0.5487804878048781,
+      "accuracy_wilson_95_ci": [
+        0.44130776131828087,
+        0.651887299785124
+      ],
+      "missing_prediction_counted_wrong": 0,
+      "mean_nodes_including_finalizer": 1.4634146341463414,
+      "mean_edges": 0.4634146341463415,
+      "topology_tokens": {
+        "total_input": 89766,
+        "total_output": 1478,
+        "mean_input": 1094.7073170731708,
+        "mean_output": 18.024390243902438,
+        "mean_total": 1112.7317073170732
+      },
+      "mas_execution_tokens": {
+        "total_input": 51073,
+        "total_output": 16454,
+        "mean_input": 622.8414634146342,
+        "mean_output": 200.65853658536585,
+        "mean_total": 823.5
+      },
+      "combined_tokens": {
+        "total": 158771,
+        "mean_per_question": 1936.2317073170732,
+        "tokens_per_correct_answer": 3528.2444444444445
+      },
+      "unique_questions": 82
+    },
+    "economics": {
+      "questions": 169,
+      "correct": 107,
+      "accuracy": 0.6331360946745562,
+      "accuracy_wilson_95_ci": [
+        0.5582664633491863,
+        0.7020877381661055
+      ],
+      "missing_prediction_counted_wrong": 0,
+      "mean_nodes_including_finalizer": 1.183431952662722,
+      "mean_edges": 0.1834319526627219,
+      "topology_tokens": {
+        "total_input": 183534,
+        "total_output": 2431,
+        "mean_input": 1086.0,
+        "mean_output": 14.384615384615385,
+        "mean_total": 1100.3846153846155
+      },
+      "mas_execution_tokens": {
+        "total_input": 80576,
+        "total_output": 24861,
+        "mean_input": 476.7810650887574,
+        "mean_output": 147.10650887573965,
+        "mean_total": 623.887573964497
+      },
+      "combined_tokens": {
+        "total": 291402,
+        "mean_per_question": 1724.2721893491125,
+        "tokens_per_correct_answer": 2723.3831775700933
+      },
+      "unique_questions": 169
+    },
+    "engineering": {
+      "questions": 194,
+      "correct": 85,
+      "accuracy": 0.4381443298969072,
+      "accuracy_wilson_95_ci": [
+        0.3701979586267571,
+        0.5084927862602817
+      ],
+      "missing_prediction_counted_wrong": 0,
+      "mean_nodes_including_finalizer": 1.9381443298969072,
+      "mean_edges": 0.9381443298969072,
+      "topology_tokens": {
+        "total_input": 235592,
+        "total_output": 4694,
+        "mean_input": 1214.3917525773195,
+        "mean_output": 24.195876288659793,
+        "mean_total": 1238.5876288659795
+      },
+      "mas_execution_tokens": {
+        "total_input": 242883,
+        "total_output": 85320,
+        "mean_input": 1251.9742268041236,
+        "mean_output": 439.7938144329897,
+        "mean_total": 1691.7680412371135
+      },
+      "combined_tokens": {
+        "total": 568489,
+        "mean_per_question": 2930.355670103093,
+        "tokens_per_correct_answer": 6688.105882352941
+      },
+      "unique_questions": 194
+    },
+    "health": {
+      "questions": 164,
+      "correct": 80,
+      "accuracy": 0.4878048780487805,
+      "accuracy_wilson_95_ci": [
+        0.4124630280108287,
+        0.5637049579676938
+      ],
+      "missing_prediction_counted_wrong": 0,
+      "mean_nodes_including_finalizer": 1.0548780487804879,
+      "mean_edges": 0.054878048780487805,
+      "topology_tokens": {
+        "total_input": 179574,
+        "total_output": 2085,
+        "mean_input": 1094.9634146341464,
+        "mean_output": 12.713414634146341,
+        "mean_total": 1107.6768292682927
+      },
+      "mas_execution_tokens": {
+        "total_input": 66016,
+        "total_output": 22601,
+        "mean_input": 402.5365853658537,
+        "mean_output": 137.8109756097561,
+        "mean_total": 540.3475609756098
+      },
+      "combined_tokens": {
+        "total": 270276,
+        "mean_per_question": 1648.0243902439024,
+        "tokens_per_correct_answer": 3378.45
+      },
+      "unique_questions": 164
+    },
+    "history": {
+      "questions": 77,
+      "correct": 34,
+      "accuracy": 0.44155844155844154,
+      "accuracy_wilson_95_ci": [
+        0.33605334633457495,
+        0.5526176384386964
+      ],
+      "missing_prediction_counted_wrong": 0,
+      "mean_nodes_including_finalizer": 1.0129870129870129,
+      "mean_edges": 0.012987012987012988,
+      "topology_tokens": {
+        "total_input": 95234,
+        "total_output": 937,
+        "mean_input": 1236.8051948051948,
+        "mean_output": 12.168831168831169,
+        "mean_total": 1248.974025974026
+      },
+      "mas_execution_tokens": {
+        "total_input": 40286,
+        "total_output": 10063,
+        "mean_input": 523.1948051948052,
+        "mean_output": 130.6883116883117,
+        "mean_total": 653.8831168831168
+      },
+      "combined_tokens": {
+        "total": 146520,
+        "mean_per_question": 1902.857142857143,
+        "tokens_per_correct_answer": 4309.411764705882
+      },
+      "unique_questions": 77
+    },
+    "law": {
+      "questions": 221,
+      "correct": 63,
+      "accuracy": 0.2850678733031674,
+      "accuracy_wilson_95_ci": [
+        0.22961712612512258,
+        0.34786293249805006
+      ],
+      "missing_prediction_counted_wrong": 0,
+      "mean_nodes_including_finalizer": 1.0135746606334841,
+      "mean_edges": 0.013574660633484163,
+      "topology_tokens": {
+        "total_input": 278761,
+        "total_output": 2691,
+        "mean_input": 1261.3619909502263,
+        "mean_output": 12.176470588235293,
+        "mean_total": 1273.5384615384614
+      },
+      "mas_execution_tokens": {
+        "total_input": 122280,
+        "total_output": 29656,
+        "mean_input": 553.3031674208145,
+        "mean_output": 134.19004524886878,
+        "mean_total": 687.4932126696832
+      },
+      "combined_tokens": {
+        "total": 433388,
+        "mean_per_question": 1961.0316742081448,
+        "tokens_per_correct_answer": 6879.174603174603
+      },
+      "unique_questions": 221
+    },
+    "other": {
+      "questions": 185,
+      "correct": 79,
+      "accuracy": 0.42702702702702705,
+      "accuracy_wilson_95_ci": [
+        0.3579463087614072,
+        0.4990766131720831
+      ],
+      "missing_prediction_counted_wrong": 0,
+      "mean_nodes_including_finalizer": 1.2,
+      "mean_edges": 0.2,
+      "topology_tokens": {
+        "total_input": 197353,
+        "total_output": 2701,
+        "mean_input": 1066.7729729729729,
+        "mean_output": 14.6,
+        "mean_total": 1081.372972972973
+      },
+      "mas_execution_tokens": {
+        "total_input": 82615,
+        "total_output": 25979,
+        "mean_input": 446.56756756756755,
+        "mean_output": 140.42702702702704,
+        "mean_total": 586.9945945945946
+      },
+      "combined_tokens": {
+        "total": 308648,
+        "mean_per_question": 1668.3675675675677,
+        "tokens_per_correct_answer": 3906.9367088607596
+      },
+      "unique_questions": 185
+    },
+    "philosophy": {
+      "questions": 100,
+      "correct": 39,
+      "accuracy": 0.39,
+      "accuracy_wilson_95_ci": [
+        0.3001687400639441,
+        0.4879698295415926
+      ],
+      "missing_prediction_counted_wrong": 0,
+      "mean_nodes_including_finalizer": 1.14,
+      "mean_edges": 0.14,
+      "topology_tokens": {
+        "total_input": 105840,
+        "total_output": 1382,
+        "mean_input": 1058.4,
+        "mean_output": 13.82,
+        "mean_total": 1072.22
+      },
+      "mas_execution_tokens": {
+        "total_input": 41824,
+        "total_output": 14192,
+        "mean_input": 418.24,
+        "mean_output": 141.92,
+        "mean_total": 560.16
+      },
+      "combined_tokens": {
+        "total": 163238,
+        "mean_per_question": 1632.38,
+        "tokens_per_correct_answer": 4185.589743589743
+      },
+      "unique_questions": 100
+    },
+    "physics": {
+      "questions": 260,
+      "correct": 151,
+      "accuracy": 0.5807692307692308,
+      "accuracy_wilson_95_ci": [
+        0.5200421732291454,
+        0.639144332893621
+      ],
+      "missing_prediction_counted_wrong": 0,
+      "mean_nodes_including_finalizer": 1.8576923076923078,
+      "mean_edges": 0.8576923076923076,
+      "topology_tokens": {
+        "total_input": 294098,
+        "total_output": 6019,
+        "mean_input": 1131.1461538461538,
+        "mean_output": 23.15,
+        "mean_total": 1154.2961538461539
+      },
+      "mas_execution_tokens": {
+        "total_input": 267243,
+        "total_output": 110329,
+        "mean_input": 1027.8576923076923,
+        "mean_output": 424.3423076923077,
+        "mean_total": 1452.2
+      },
+      "combined_tokens": {
+        "total": 677689,
+        "mean_per_question": 2606.496153846154,
+        "tokens_per_correct_answer": 4488.0066225165565
+      },
+      "unique_questions": 260
+    },
+    "psychology": {
+      "questions": 160,
+      "correct": 95,
+      "accuracy": 0.59375,
+      "accuracy_wilson_95_ci": [
+        0.5163168856257644,
+        0.6667869527795783
+      ],
+      "missing_prediction_counted_wrong": 0,
+      "mean_nodes_including_finalizer": 1.03125,
+      "mean_edges": 0.03125,
+      "topology_tokens": {
+        "total_input": 174064,
+        "total_output": 1985,
+        "mean_input": 1087.9,
+        "mean_output": 12.40625,
+        "mean_total": 1100.30625
+      },
+      "mas_execution_tokens": {
+        "total_input": 61715,
+        "total_output": 20173,
+        "mean_input": 385.71875,
+        "mean_output": 126.08125,
+        "mean_total": 511.8
+      },
+      "combined_tokens": {
+        "total": 257937,
+        "mean_per_question": 1612.10625,
+        "tokens_per_correct_answer": 2715.1263157894737
+      },
+      "unique_questions": 160
+    }
+  },
+  "subject_macro_accuracy": 0.5250590522779257
+}

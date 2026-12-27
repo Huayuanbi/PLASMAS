@@ -1,0 +1,57 @@
+{
+  "date": "2026-12-27",
+  "unit_tests": {
+    "passed": 15,
+    "command": "OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python -m unittest discover -s tests -v",
+    "includes": "CPU tiny-Qwen3 SFT update, save/reload/merge and DPO backward; archive restore and LFS-pointer rejection"
+  },
+  "python_syntax": {
+    "passed": 28
+  },
+  "data": {
+    "sft_questions": {
+      "math": 1000,
+      "mmlu_pro": 1000
+    },
+    "topologies_per_sft_question": 12,
+    "benchmark_questions": 400,
+    "dpo_pairs": {
+      "math": {
+        "train": 1651,
+        "validation": 187
+      },
+      "mmlu_pro": {
+        "train": 1518,
+        "validation": 176
+      }
+    },
+    "dpo_source_index_train_validation_overlap": 0
+  },
+  "weights": {
+    "original_sha256_match": true,
+    "safetensors_payload_integrity": true,
+    "lora_tensors_per_adapter": 504,
+    "git_lfs_fsck": "passed"
+  },
+  "archive_restore": "passed; restored actual adapters and pairs, resolved selected checkpoint and previewed evaluation commands",
+  "credential_pattern_scan": "no matches in release files; not a comprehensive security audit",
+  "not_verified": [
+    "Fresh environment installation for this snapshot",
+    "Full pretrained 4B model loading",
+    "GPU training or inference",
+    "Fresh vLLM execution",
+    "GitHub upload"
+  ],
+  "missing": [
+    "MMLU-Pro SFT/DPO adapters on unavailable original SSD",
+    "Base weights (download pinned public model separately)",
+    "Optimizer states for exact training resume"
+  ],
+  "historical_validation": "VALIDATION.json describes the earlier September release, not this archive or a new model evaluation.",
+  "environment": {
+    "python": "3.11.16",
+    "all_pinned_training_requirements_match_installed_versions": true,
+    "pip_check": "No broken requirements found",
+    "check_setup": "passed"
+  }
+}

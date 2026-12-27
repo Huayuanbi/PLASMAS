@@ -12,12 +12,15 @@ def main():
     p.add_argument('--model', choices=['all', *MODELS], default='all')
     p.add_argument('--output-dir', type=Path, default=ROOT/'models')
     p.add_argument('--tokenizer-only', action='store_true', help='Download tokenizer/config files for CPU data checks only')
+    p.add_argument('--revision', help='Pinned Hub revision; requires --model topology or agents')
     args = p.parse_args()
+    if args.revision and args.model == 'all':
+        p.error('--revision requires a single --model')
     from huggingface_hub import HfApi, snapshot_download
     for name, repository in MODELS.items():
         if args.model not in ('all', name):
             continue
-        revision = HfApi().model_info(repository, token=False).sha
+        revision = args.revision or HfApi().model_info(repository, token=False).sha
         destination = args.output_dir/repository.split('/')[-1]
         patterns = ['*.json', '*.txt', '*.model', '*.tiktoken']
         if not args.tokenizer_only:

@@ -1,0 +1,72 @@
+[
+  {
+    "run": "seed57_with_nll",
+    "epoch": 2,
+    "validation_accuracy": 0.742,
+    "mean_total_tokens": 5382.398,
+    "adapter_sha256": "b7fc28f2721d1425dcb54d25f0a97ecbb53ec70c98432978b3410dce171a83e4"
+  },
+  {
+    "run": "seed17_without_nll",
+    "epoch": 2,
+    "validation_accuracy": 0.732,
+    "mean_total_tokens": 5343.61,
+    "adapter_sha256": "70de6094a3ed19b998cc842b983d46afe58ba872f560452ead125a7afd47e4ad"
+  },
+  {
+    "run": "seed37_without_nll",
+    "epoch": 2,
+    "validation_accuracy": 0.73,
+    "mean_total_tokens": 5416.072,
+    "adapter_sha256": "6f58ceef0818ea51a3054cb66002c9c799987c94734b558a5c7a2f7e151d5415"
+  },
+  {
+    "run": "seed27_with_nll",
+    "epoch": 3,
+    "validation_accuracy": 0.724,
+    "mean_total_tokens": 5139.53,
+    "adapter_sha256": "9a7b0066e17ef293e860920fc472439264af95a5d106a9462d9f86fdc9bb2a79"
+  },
+  {
+    "run": "seed37_with_nll",
+    "epoch": 2,
+    "validation_accuracy": 0.72,
+    "mean_total_tokens": 5348.866,
+    "adapter_sha256": "f3b6d49aa1ce8c3f8c14a980ad70b4293dee39f39df2180d97a7152a853f9dff"
+  },
+  {
+    "run": "seed17_with_nll",
+    "epoch": 2,
+    "validation_accuracy": 0.718,
+    "mean_total_tokens": 5239.7,
+    "adapter_sha256": "e65c7ed228a44478a0e5de81329e0ca4afc0da5544dc1913bb6a1754a7defe75"
+  },
+  {
+    "run": "seed27_without_nll",
+    "epoch": 3,
+    "validation_accuracy": 0.71,
+    "mean_total_tokens": 4970.69,
+    "adapter_sha256": "66603944a9cb5e4c1989f3bc4c3a4f88ff973e09c1b9785b1afe5bcd431f4e18"
+  },
+  {
+    "run": "seed47_with_nll",
+    "epoch": 3,
+    "validation_accuracy": 0.708,
+    "mean_total_tokens": 4913.738,
+    "adapter_sha256": "620c53786eb3feb8ade7929f3f4f59f1ee76c147cf68c7ba389fbcf6ed08fd54"
+  },
+  {
+    "run": "seed47_without_nll",
+    "epoch": 5,
+    "validation_accuracy": 0.708,
+    "mean_total_tokens": 4965.598,
+    "adapter_sha256": "5d444ac32252b36bd3a8adc93ca21da8345ff0ce413addbcbd82e7240ed4c863"
+  },
+  {
+    "run": "seed57_without_nll",
+    "epoch": 3,
+    "validation_accuracy": 0.7,
+    "mean_total_tokens": 5245.086,
+    "adapter_sha256": "1ad22928b7e7f27feedce2bce2b5c7f43f28bae083ba4dae597be6cfa2adc2db"
+  }
+]

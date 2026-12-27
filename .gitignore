@@ -12,3 +12,4 @@ wandb/
 *.log
 *.pt
 *.safetensors
+!checkpoints/**/*.safetensors
